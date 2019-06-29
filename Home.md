@@ -3,5 +3,8 @@
 ## 스터디 진행 사항
 [스터디 노트 페이지](https://github.com/iamroot16a/study/wiki/스터디-노트)를 참조 하세요.
 
+## 어셈블러
+[어셈블러 분석 페이지](https://github.com/iamroot16a/study/wiki/어셈블러)
+
 ## 참고자료
 [커널 컴파일 페이지](https://github.com/iamroot16a/study/wiki/커널-컴파일)
