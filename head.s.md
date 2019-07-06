@@ -1,4 +1,6 @@
 
+> [[HOME]](https://github.com/iamroot16a/study/wiki/home)
+
 # head.S의 stext에서 하는일  
 - [preserve_boot_args](#1.-preserve_boot_args)  
 - [el2_setup](#2.-el2_setup)  
@@ -35,7 +37,7 @@
 - EL2로 진입했을 경우 EL2 설정  
 - SPsel 을 0x1로 설정  
 	* 모기향(2판) 설명 내용  
-	![SPsel](/image/20190706_125841.png)  
+	![SPsel](https://github.com/iamroot16a/study/wiki/image/20190706_125841.png)  
 
 - EL1모드로 진입한것으로 가정하고 진행 함.  
 
@@ -54,11 +56,11 @@
 
 - 링커스크립트(vmlinux.lds.S)에서 이미지의 시작을 아래와 같이 설정함
 	> linux-5.1.15\arch\arm64\kernel\vmlinux.lds.S  
-	![이미지의 시작](/image/20190706_131624.png)  
+	![이미지의 시작](https://github.com/iamroot16a/study/wiki/image/20190706_131624.png)  
 
 - 커널의 가상주소 시작에서 TEXT_OFFSET 만큼 떨어진 부분부터 시작 함.  
 	> linux-5.1.15\arch\arm64\Makefile
-	![TEXT_OFFSET 정의](/image/20190706_132107.png)
+	![TEXT_OFFSET 정의](https://github.com/iamroot16a/study/wiki/image/20190706_132107.png)
 	TEXT_OFFSET은 Option에 따라 고정크기 혹은 RANDOM 크기로 주어짐.  
 	TEXT_OFFSET은 최소한 4KB로 정렬되어야 한다.
 	TEXT_OFFSET은 2MB보다 작아야 한다.
@@ -75,7 +77,7 @@
 - 커널 이미지의 물리주소는 커널 이미지 가상 주소의 시작과 같다.
 - 커널 이미지 시작은 2MB로 정렬 되어야 한다.
 	> linux-5.1.15\arch\arm64\include\asm\boot.h
-	![커널이미지정렬](/image/20190706_134054.png)  
+	![커널이미지정렬](https://github.com/iamroot16a/study/wiki/image/20190706_134054.png)  
 
 
 ## 4. set_cpu_boot_mode_flag  
@@ -97,7 +99,7 @@
 	* PUD : Page Upper Directory  
 	* PMD : Page Middle Directory  
 	* PTE : Page Table Entry
-		![변환테이블](/images/20190706_142541.png)
+		![변환테이블](https://github.com/iamroot16a/study/wiki/image/20190706_142541.png)
 	* TTBR0_EL1 : EL0를 위한 TLB, 유저 주소 공간에서 사용  
 	* TTBR1_EL1 : EL1를 위한 TLB, 커널 주소 공간에서 사용  
 
