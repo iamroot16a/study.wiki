@@ -94,7 +94,7 @@
 	```
 
 ## 5. __create_page_tables  
-- 용어 설멸
+- 용어 설명
 	* PGDIR : Page Global Directory  
 	* PUD : Page Upper Directory  
 	* PMD : Page Middle Directory  
@@ -107,12 +107,43 @@
 	* CONFIG_ARM64_PAGE_SHIFT	12	: PAGE_SHIFT determines the page size
 	* CONFIG_ARM64_CONT_SHIFT	4   : CONT_SHIFT determines the number of pages which can be tracked together
 	* PAGE_SIZE					4K (= 4096 = 1 << 12)
+	* VA_BITS					48
 
 - 커널을 위한 페이지 테이블 생성  
-	* init_pg_dir :  init page tables.  
-	* idmap_pg_dir : identity mapping. 가상주소를 물리주소를 1:1로 매핑  
+	* init_pg_dir :  init page tables. 가상주소를 물리주소와 1:1로 맵핑  
+		맵핑 범위 : 커널 이미지 시작부터 끝까지
+	* idmap_pg_dir : identity mapping. 가상주소를 물리주소와 1:1로 맵핑  
+		맴핑 범위 : __idmap_text_start ~ __idmap_text_end
 
+- SWAPPER_MM_MMUFLAGS
+	```  
+		#define SWAPPER_PMD_FLAGS	(PMD_TYPE_SECT | PMD_SECT_AF | PMD_SECT_S)
+	```
+- 커널 컨피그시 설정 사항
+	* VA_BITS, MMU Level, Page Size 를 결정 할수 있다.
+	* MMU Level
+		- 48 비트일 경우
+			L0레벨외 다른 레벨의 비트수는 같아야 한다.(가정)  
+			![48비트](https://github.com/iamroot16a/study/wiki/image/20190706_212245.png)
+		- 48 비트보다 작은 경우
+			모든 레벨의 비트수는 같아야 한다.  
+			![48비트](https://github.com/iamroot16a/study/wiki/image/20190706_212351.png)
 
+- 가상주소와 물리주소가 1:1 맵핑되는 이유
+	* 64비트 전부가 레지스터로 로드가 불가능하여(adr_l등) 하위 4Byte만 로드가 가능하다고 가정 함.  
+	* 상위 4Byte는 무시되므로 아래 가상주소와 실제 물리주소가 같아진다.  
+	* 단, 부트로더에서 하위 4Byte에 맞도록 커널 이미지를 RAM에 로드한다고 가정한다.  
+
+	```  
+	(커널이미지에 할당된 가상주소)
+	ffff000010b8d000 g       .text	0000000000000000 __idmap_text_start
+	ffff000010b8d658 g       .text	0000000000000000 __idmap_text_end
+
+	ffff000011116000 g       .init.text	0000000000000000 idmap_pg_dir
+
+	ffff00001149d000 g       .bss	0000000000000000 init_pg_dir
+	ffff0000114a0000 g       .bss	0000000000000000 init_pg_end
+	```
 
 ## 6. __cpu_setup  
 - 프로세서 초기화  
