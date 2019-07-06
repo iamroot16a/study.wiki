@@ -26,9 +26,9 @@
     u64 __cacheline_aligned boot_args[4];
 
     boot_args[0] = x21; // 파라미터 1 --    Device Tree
-    boot_args[0] = x1;  // 파라미터 2
-    boot_args[0] = x2;  // 파라미터 3
-    boot_args[0] = x3;  // 파라미터 4
+    boot_args[1] = x1;  // 파라미터 2
+    boot_args[2] = x2;  // 파라미터 3
+    boot_args[3] = x3;  // 파라미터 4
     ```
 
 
@@ -62,8 +62,8 @@
 	> linux-5.1.15\arch\arm64\Makefile
 	![TEXT_OFFSET 정의](https://github.com/iamroot16a/study/wiki/image/20190706_132107.png)
 	TEXT_OFFSET은 Option에 따라 고정크기 혹은 RANDOM 크기로 주어짐.  
-	TEXT_OFFSET은 최소한 4KB로 정렬되어야 한다.
-	TEXT_OFFSET은 2MB보다 작아야 한다.
+	TEXT_OFFSET은 최소한 4KB로 정렬되어야 한다.  
+	TEXT_OFFSET은 2MB보다 작아야 한다.  
 	실제 이미지 시작에서 부터 .head.text 사이에 TEXT_OFFSET 만큼 공간이 존재  
 	실제 이미지 시작 지점을 계산함  
 	```  
