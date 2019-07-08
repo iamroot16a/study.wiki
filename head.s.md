@@ -2,16 +2,16 @@
 > [[HOME]](https://github.com/iamroot16a/study/wiki/home)
 
 # head.S의 stext에서 하는일  
-- [preserve_boot_args](#1.-preserve_boot_args)  
-- [el2_setup](#2.-el2_setup)  
-- [Offset 계산](#3.-Offset-계산)  
-- [set_cpu_boot_mode_flag](#4.-set_cpu_boot_mode_flag)  
-- [__create_page_tables](#5.-__create_page_tables)  
-- [__cpu_setup](#6.-__cpu_setup)  
-- [__primary_switch](#7.-__primary_switch)  
+- [preserve_boot_args](#1-preserve_boot_args)  
+- [el2_setup](#2-el2_setup)  
+- [Offset 계산](#3-Offset-계산)  
+- [set_cpu_boot_mode_flag](#4-set_cpu_boot_mode_flag)  
+- [__create_page_tables](#5-__create_page_tables)  
+- [__cpu_setup](#6-__cpu_setup)  
+- [__primary_switch](#7-__primary_switch)  
 
 
-## 1. preserve_boot_args  
+## 1 preserve_boot_args  
 - 부트 로더에서의 마지막 시스템 상태  
     * MMU는 꺼져 있을 것  
     * 데이터 캐시는 꺼져 있을 것 (인스트럭션 캐시는 상관없음)  
@@ -33,7 +33,7 @@
 
 
 
-## 2. el2_setup  
+## 2 el2_setup  
 - EL2로 진입했을 경우 EL2 설정  
 - SPsel 을 0x1로 설정  
 	* 모기향(2판) 설명 내용  
@@ -51,7 +51,7 @@
 	* BOOT_CPU_MODE_EL1 => 0xe11
 
 
-## 3. Offset 계산  
+## 3 Offset 계산  
 - [참조:about physical address](https://stackoverflow.com/questions/51763634/why-physical-address-of-aarch64-kernel-image-is-nonnegative/51765616#51765616)  
 
 - 링커스크립트(vmlinux.lds.S)에서 이미지의 시작을 아래와 같이 설정함
@@ -80,7 +80,7 @@
 	![커널이미지정렬](https://github.com/iamroot16a/study/wiki/image/20190706_134054.png)  
 
 
-## 4. set_cpu_boot_mode_flag  
+## 4 set_cpu_boot_mode_flag  
 - __boot_cpu_mode에 현재 부팅 모드 값을 저장 한다.
 	> linux-5.1.15\arch\arm64\include\asm\virt.h
 	``` 
@@ -93,7 +93,7 @@
 	__boot_cpu_mode[1] = 0xe12;
 	```
 
-## 5. __create_page_tables  
+## 5 __create_page_tables  
 - 용어 설명
 	* PGDIR : Page Global Directory  
 	* PUD : Page Upper Directory  
@@ -145,9 +145,9 @@
 	ffff0000114a0000 g       .bss	0000000000000000 init_pg_end
 	```
 
-## 6. __cpu_setup  
+## 6 __cpu_setup  
 - 프로세서 초기화  
 
 
-## 7. __primary_switch  
+## 7 __primary_switch
 
