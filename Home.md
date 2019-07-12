@@ -14,3 +14,6 @@
 
 ## 참고자료
 [커널 컴파일 페이지](https://github.com/iamroot16a/study/wiki/커널-컴파일)
+
+## Slack 참여 
+[slack join](https://join.slack.com/t/iamroot16a/shared_invite/enQtNjg4NzQyOTg3OTc1LWI3MjQ0MGU4NTg0NjcwMWEyMmIyOTNmNjVhYTFiNTNjZTRiMjBhMjIwMDY2YmM4MDUxYzAzYTNkZTg2OTdiNzE)
