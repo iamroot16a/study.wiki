@@ -3,6 +3,8 @@
 ## 스터디 진행 사항
 [스터디 노트 페이지](https://github.com/iamroot16a/study/wiki/스터디-노트)를 참조 하세요.
 
+## BootLoader와 Head.S 동적 분석
+[BootLoader와 Head.S 동적 분석](https://github.com/iamroot16a/study/wiki/Boot-Loader-%EC%99%80-head.s-%EB%8F%99%EC%A0%81-%EB%B6%84%EC%84%9D)
 
 ## Head.S 분석
 [Head.S 분석](https://github.com/iamroot16a/study/wiki/head.s)
