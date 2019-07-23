@@ -16,7 +16,9 @@ typedef unsigned long long u64;
 
 u64 idmap_ptrs_per_pgd = 512;
 
-void compute_indices(u64 vstart, u64 vend, u64 shift, u64 ptrs, u64* istart, u64* iend, u64* count) {
+void compute_indices(u64 vstart, u64 vend, u64 shift, u64 ptrs, 
+                     u64* istart, u64* iend, u64* count) 
+{
 	*iend = vend >> shift;
 	*iend = *iend & (ptrs - 1);
 
@@ -29,7 +31,9 @@ void compute_indices(u64 vstart, u64 vend, u64 shift, u64 ptrs, u64* istart, u64
 	*count = *iend - *istart;
 }
 
-void populate_entries(u64* tbl, u64* rtbl, u64 index, u64 eindex, u64 flags, u64 inc) {
+void populate_entries(u64* tbl, u64* rtbl, u64 index, u64 eindex, 
+                      u64 flags, u64 inc)
+ {
 	do {
 		u64 tmp = *rtbl;
 		u64* tmp_tbl = (u64*)(*tbl) + index;
@@ -37,12 +41,14 @@ void populate_entries(u64* tbl, u64* rtbl, u64 index, u64 eindex, u64 flags, u64
 		*tmp_tbl = tmp;
 		index = index + 1;
 		*rtbl += inc;
+
 	} while (index <= eindex);
 }
 
 void map_memory(u64 tbl, u64 rtbl, 
-	u64 vstart, u64 vend, u64 flags, 
-	u64 phys, u64* pgds,u64* istart, u64* iend) {
+           	u64 vstart, u64 vend, u64 flags, 
+	        u64 phys, u64* pgds,u64* istart, u64* iend)
+{
 	
 	u64 sv;
 	u64 count;
@@ -68,13 +74,15 @@ void map_memory(u64 tbl, u64 rtbl,
 	populate_entries(&tbl, &count, *istart, *iend, flags, SWAPPER_BLOCK_SIZE);
 }
 
-int main() {
+int main() 
+{
 	u64 tbl, rtbl = NULL;
 	u64 vstart, vend;
 	u64 phys;
 	u64 pgds;
 	u64 istart, iend;
 	u64* free_tbl;
+
 	/* idmap page table */
 	free_tbl = (u64*)malloc(PAGE_SIZE * 10);
 	tbl = ((u64)free_tbl + PAGE_SIZE) & 0xFFFFFFFFFFFFF000ul;
