@@ -53,9 +53,18 @@ Kernel --->
 ```
 make -j5
 ```
-kernel, rootfs 경로 확인
+### kernel, rootfs 경로 확인
+나중에 qemu 실행과 gdb실행을 위해 경로를 확인해둡니다. 빌드한 kernel, rootfs 이미지는 아래 경로에 있습니다.
+kernel : Image
+rootfs : rootfs.ext4
 ```
 ls output/images/
+```
+### toolchain, kernel source 경로 확인
+toolchain과 kernel source는 아래 경로에 있습니다.
+```
+ls output/host/bin/
+ls output/build/linux-5.1.16/
 ```
 
 ## 4 QEMU 실행
@@ -102,3 +111,28 @@ buildroot login:
 ```
 
 ## 5. GDB
+GDB 사용에는 두가지 과정이 필요합니다. 하나는 qemu실행할때 -s -S옵션을 사용해서 gdb server를 만들어주는 것이고, 나머지 하나는 toolchain의 gdb를 사용해서 해당 서버에 연결하는 과정입니다. 우선 터미널 두개를 띄워놓고 한곳에서는 qemu실행을, 한곳에서는 gdb를 실행하겠습니다.
+### QEMU with GDB
+터미널 하나를 띄웁니다. 그리고 아래와 같이 위에서 qemu실행했던 스크립트에서 마지막 뒤에 -s -S옵션을 붙여줍니다.
+```
+#!/bin/bash
+
+qemu-system-aarch64 \
+         -kernel ./buildroot/output/images/Image \
+         -M virt \
+         -smp 1 -m 1024 -cpu cortex-a57 \
+         -append "rw root=/dev/vda console=ttyAMA0 loglevel=8 rootwait fsck.repair=yes memtest=1" \
+         -drive file=./buildroot/output/images/rootfs.ext4,if=none,id=hd0 \
+         -device virtio-blk-device,drive=hd0 \
+         -netdev user,id=net0,hostfwd=tcp::5022-:22 \
+         -device virtio-net-device,netdev=net0 \
+         -no-reboot \
+         --nographic \
+         -s -S
+```
+### Run GDB
+터미널 하나를 더 띄워줍니다. 그리고 "buildroot/output/host/bin/" 폴더에 "aarch64-linux-gnu-gdb"를 vmlinux와 함께 실행합니다.
+저는 buildroot의 루트디렉터리에서 실행한다고 가정하였습니다.
+```
+./output/host/bin/aarch64-linux-gnu-gdb output/build/linux-5.1.16/vmlinux
+```
