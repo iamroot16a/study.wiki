@@ -19,3 +19,6 @@
 
 ## Slack 참여 
 [slack join](https://join.slack.com/t/iamroot16a/shared_invite/enQtNjg4NzQyOTg3OTc1LWI3MjQ0MGU4NTg0NjcwMWEyMmIyOTNmNjVhYTFiNTNjZTRiMjBhMjIwMDY2YmM4MDUxYzAzYTNkZTg2OTdiNzE)
+
+## Kernel debugging tools
+[QEMU + Buildroot + GDB](https://github.com/iamroot16a/study/wiki/qemu_buildroot_gdb)
