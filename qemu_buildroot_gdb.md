@@ -136,3 +136,44 @@ qemu-system-aarch64 \
 ```
 ./output/host/bin/aarch64-linux-gnu-gdb output/build/linux-5.1.16/vmlinux
 ```
+그런다음 아래와 같이 연결해줍니다.
+```
+(gdb) target remote 1234
+```
+
+### Source driving
+이제 GDB사용을 위한 모든 준비과정이 끝났습니다. head.S 및 start_kernel로 이동해보겠습니다.
+처음 gdb가 실행되면 0x40000000 번지에 위치하게 됩니다. register 정보와 asm 코드를 확인하기 위해 두개의 레이아웃을 띄웁니다.
+```
+(gdb) layout asm
+(gdb) layout regs
+```
+info win 명령으로 현재 떠있는 윈도우를 확인해보면 아래와 같습니다.
+```
+(gdb) info win
+        asm      (17 lines) <has focus>
+        regs     (17 lines)
+        cmd      (16 lines)
+(gdb)
+```
+여기서 사용자의 터미널 해상도에 따라 register값이 몇개 짤릴 수 있습니다. 이럴경우에는 아래와 같이 register의 layout을 좀더 늘려줍니다.
+```
+(gdb) winheight regs +3
+```
+
+다음 명령으로 이동하기 위해 ni(next instruction)
+```
+(gdb) ni
+```
+
+regster의 값을 확인하기 위해 p 
+```
+(gdb) p $x0
+(gdb) p/x $x0
+```
+
+b(banch), c(continue) 명령으로 start_kernel로 점프
+```
+(gdb) b start_kernel
+(gdb) c
+```
