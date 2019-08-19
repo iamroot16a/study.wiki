@@ -138,7 +138,7 @@ qemu-system-aarch64 \
 ```
 그런다음 아래와 같이 연결해줍니다.
 ```
-(gdb) target remote 1234
+(gdb) target remote:1234
 ```
 
 ### Source driving
