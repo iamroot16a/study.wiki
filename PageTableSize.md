@@ -131,7 +131,10 @@ MMU의 Page Table Size 계산 식은 아래와 같다.
 
 --> 1. INIT_DIR 크기 계산
     start = ffff000010080000 = KIMAGE_VADDR + TEXT_OFFSET
+   _etext = ffff000010ba0000
+   _edata = ffff00001142ca00
     _end  = ffff0000114a0000
+                      200000
     EARLY_PGDS  = 1 = (FFFFFFFF_FFFFFE00 - FFFFFFFF_FFFFFE00) + 1 + 0
     EARLY_PUDS  = 0
     EARLY_PMDS  = 1 = (FFFFFFFF_FFFC0000 - FFFFFFFF_FFFC0000) + 1 + 0
@@ -143,6 +146,7 @@ MMU의 Page Table Size 계산 식은 아래와 같다.
     init_pg_end     = ffff0000114a0000
     sizeof(init_pg) = 3 PAGE = 0x3000 = ffff0000114a0000 - ffff00001149d000
     _end - start    = 5152 * 4096 = 0x1420000
+                                       200000
 
 
 #define IDMAP_DIR_SIZE      (IDMAP_PGTABLE_LEVELS * PAGE_SIZE)
