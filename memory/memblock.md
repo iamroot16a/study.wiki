@@ -1,7 +1,7 @@
 > [[HOME]](https://github.com/iamroot16a/study/wiki/home)
 
-㉠㉡㉢㉣㉤㉥㉦㉧㉨㉩㉪㉫㉬㉭
-㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻
+㉠㉡㉢㉣㉤㉥㉦㉧㉨㉩㉪㉫㉬㉭  
+㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻  
 
 # memblock
 
@@ -45,25 +45,25 @@
 ## 구조체
 
 **memblock_type** structure
-|           Type            |          Name         |                    Description                |
-| :-----------------------: | :-------------------: | :---------------------------------------------|
-| unsigned long             | cnt                   | 사용 하고있는 region 수                       |
-| unsigned long             | max                   | 최대 사용가능한 region 수                     |
-| phys_addr_t               | total_size            | 등록된 모든 영역의 크기를 더한 값             |
-| struct memblock_region*   | regions               | region 구조체 시작                        |
+|           Type            |          Name         |                    Description                |  
+| :-----------------------: | :-------------------: | :---------------------------------------------|  
+| unsigned long             | cnt                   | 사용 하고있는 region 수                       |  
+| unsigned long             | max                   | 최대 사용가능한 region 수                     |  
+| phys_addr_t               | total_size            | 등록된 모든 영역의 크기를 더한 값             |  
+| struct memblock_region*   | regions               | region 구조체 시작                            |  
 
 
 **memblock_region** structure
-|           Type        |          Name         |                    Description                        		|
-| :-------------------: | :-------------------: | :---------------------------------------------------- 		|
-| phys_addr_t           | base                  | 시작 물리 주소                                       			|
-| phys_addr_t           | size                  | 영역 크기                                              		|
-| unsigned long         | flags                 | flag에는 다음과 같이 4개의 매크로 상수를 사용.(비트 조합)			|
-|                       |                       | - 0x00 - MEMBLOCK_NONE : 특이 요청 없는 영역                  |
-|                       |                       | - 0x01 - MEMBLOCK_HOTPLUG : 메모리 핫 플러그 영역            	|
-|                       |                       | - 0x02 - MEMBLOCK_MIRROR : 미러된 영역                       	|
-|                       |                       | - 0x03 - MEMBLOCK_NOMAP : 커널이 직접 매핑하지 않은 영역   |
-| int                   | nid                   | 노드 id (? 무슨 용도 ?)                                     |
+|           Type        |          Name         |                    Description                                |  
+| :-------------------: | :-------------------: | :----------------------------------------------------         |  
+| phys_addr_t           | base                  | 시작 물리 주소                                                |  
+| phys_addr_t           | size                  | 영역 크기                                                     |  
+| unsigned long         | flags                 | flag에는 다음과 같이 4개의 매크로 상수를 사용.(비트 조합)     |  
+|                       |                       | - 0x00 - MEMBLOCK_NONE : 특이 요청 없는 영역                  |  
+|                       |                       | - 0x01 - MEMBLOCK_HOTPLUG : 메모리 핫 플러그 영역            	|  
+|                       |                       | - 0x02 - MEMBLOCK_MIRROR : 미러된 영역                       	|  
+|                       |                       | - 0x03 - MEMBLOCK_NOMAP : 커널이 직접 매핑하지 않은 영역      |  
+| int                   | nid                   | 노드 id (? 무슨 용도 ?)                                       |  
 
 
 ## 함수 인덱스
