@@ -44,7 +44,8 @@
 
 ## 구조체
 
-**memblock_type** structure
+**memblock_type** structure  
+
 |           Type            |          Name         |                    Description                |  
 | :-----------------------: | :-------------------: | :---------------------------------------------|  
 | unsigned long             | cnt                   | 사용 하고있는 region 수                       |  
@@ -53,7 +54,8 @@
 | struct memblock_region*   | regions               | region 구조체 시작                            |  
 
 
-**memblock_region** structure
+**memblock_region** structure  
+
 |           Type        |          Name         |                    Description                                |  
 | :-------------------: | :-------------------: | :----------------------------------------------------         |  
 | phys_addr_t           | base                  | 시작 물리 주소                                                |  
